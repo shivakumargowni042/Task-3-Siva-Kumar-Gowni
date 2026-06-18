@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkillSync — Find Your Career Path</title>
+  <meta property="og:title" content="SkillSync — AI Career Intelligence" />
+  <meta property="og:description" content="Map your skills to real job roles using TF-IDF and Cosine Similarity. Find your career path with AI-powered skill matching." />
+  <meta property="og:image" content="https://skillsync.dev/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="src/styles.css"/>
+</head>
+<body>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<div id="intro">
+  <canvas id="particle-canvas"></canvas>
+  <div id="logo-text">Skill<span>Sync</span></div>
+  <div id="logo-tag">AI Career Intelligence</div>
+</div>
+
+<!-- ══════════════ LANDING PAGE ══════════════ -->
+<div id="site">
+  <nav>
+    <div class="nav-logo">Skill<span>Sync</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="nav-cta" onclick="goToApp()">Get Started</button>
+  </nav>
+
+  <section id="hero">
+    <p class="hero-eyebrow">AI-Powered Career Matching</p>
+    <h1 class="hero-title">
+      Your skills deserve<br>
+      <em>the right</em>
+      <span class="accent-line">career path.</span>
+    </h1>
+    <p class="hero-sub">
+      Tell us what you know. SkillSync maps your skills to real job roles using similarity math — not guesswork.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="goToApp()">Find My Match</button>
+      <button class="btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+    </div>
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker"></div>
+    </div>
+  </section>
+
+  <div id="stats">
+    <div class="stat reveal">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Job Roles Mapped</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Skills in Database</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Match Accuracy</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">3 sec</div>
+      <div class="stat-label">Average Result Time</div>
+    </div>
+  </div>
+
+  <section id="how">
+    <p class="section-label reveal">The Process</p>
+    <h2 class="section-title reveal">From raw skills to ranked careers</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Enter your skills</div>
+        <div class="step-desc">Type in what you know — Python, SQL, Docker, whatever. Add your experience level too.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">AI builds your profile</div>
+        <div class="step-desc">TF-IDF converts your skills into a mathematical fingerprint that captures what makes you unique.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Similarity engine runs</div>
+        <div class="step-desc">Cosine similarity compares your profile against every role in our dataset and scores each one.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">You get ranked results</div>
+        <div class="step-desc">Top matching roles with match %, skills gap, and what to learn next — all in one view.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label reveal">About SkillSync</p>
+    <h2 class="section-title reveal">Built for people who want clarity</h2>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="TF-IDF icon"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="about-card-title">TF-IDF Powered</div>
+        <div class="about-card-desc">Converts your skills into a weighted vector so rare skills carry more weight — just like real search engines.</div>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Cosine Similarity icon"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+        </div>
+        <div class="about-card-title">Cosine Similarity</div>
+        <div class="about-card-desc">Measures how closely your profile aligns with each role — giving you a match score that actually means something.</div>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Skill Gap icon"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="about-card-title">Skill Gap Analysis</div>
+        <div class="about-card-desc">Every result shows what you're missing and where to learn it — no guesswork, just a clear next step.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <h2 class="cta-title reveal">Ready to find where your skills <span>actually belong?</span></h2>
+    <p class="cta-sub reveal">Takes under a minute. No signup needed to try.</p>
+    <button class="btn-primary reveal" onclick="goToApp()">Start Matching Now</button>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Skill<span>Sync</span></div>
+    <div class="footer-note">Built with Python · TF-IDF · Cosine Similarity · DecodeLabs 2026</div>
+  </footer>
+</div>
+
+<!-- ══════════════ LOGIN SCREEN ══════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Skill<span>Sync</span></div>
+    <div class="login-tabs">
+      <button class="login-tab active" data-mode="signin">Sign In</button>
+      <button class="login-tab" data-mode="signup">Sign Up</button>
+    </div>
+
+    <div id="signin-form">
+      <p class="login-welcome">Sign in with your account.</p>
+      <div class="login-error" id="loginError"></div>
+      <input class="login-field" id="loginEmail" type="email" placeholder="Email address" autocomplete="email" />
+      <input class="login-field" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" />
+      <button class="login-btn" id="loginBtn">Sign In</button>
+    </div>
+
+    <div id="signup-form" style="display:none">
+      <p class="login-welcome">Create your account.</p>
+      <div class="login-error" id="signupError"></div>
+      <input class="login-field" id="signupName" type="text" placeholder="Full name" autocomplete="name" />
+      <input class="login-field" id="signupEmail" type="email" placeholder="Email address" autocomplete="email" />
+      <input class="login-field" id="signupPassword" type="password" placeholder="Password" autocomplete="new-password" />
+      <button class="login-btn" id="signupBtn">Create Account</button>
+    </div>
+
+    <p class="login-back"><a onclick="backToLanding()">Back to home</a></p>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN APP ══════════════ -->
+<div id="app-screen">
+  <nav class="app-nav">
+    <div class="app-nav-left">
+      <div class="app-nav-logo">Skill<span>Sync</span></div>
+      <ul class="app-nav-links">
+        <li><a href="#" class="active" data-page="dashboard">Dashboard</a></li>
+        <li><a href="#" data-page="how">How it Works</a></li>
+        <li><a href="#" data-page="about">About</a></li>
+        <li><a href="#" data-page="history">History</a></li>
+      </ul>
+    </div>
+    <div class="app-nav-right">
+      <div class="app-nav-user">
+        <div class="app-nav-avatar" id="userAvatar">JS</div>
+        <span id="userName">John</span>
+      </div>
+      <button class="app-nav-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="app-info-bar" id="appInfoBar">
+    <div class="app-info-inner" id="appInfoInner">
+      <span id="appInfoText"></span>
+      <button class="app-info-close" onclick="closeInfoBar()">&times;</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <div class="left-panel">
+      <div class="panel-section">
+        <div class="panel-label">Your Skills</div>
+        <div class="skill-input-wrap">
+          <input class="skill-input" id="skillInput" type="text" placeholder="Type a skill — e.g. Python" autocomplete="off" />
+          <div class="autocomplete" id="autocomplete"></div>
+        </div>
+        <div class="skill-tags" id="skillTags"></div>
+        <div class="skill-counter" id="skillCounter">Add at least 3 skills to get started</div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+          <button class="clear-btn hidden" id="clearSkillsBtn">Clear all</button>
+          <button class="browse-btn" id="browseSkillsBtn">Browse all skills</button>
+        </div>
+        <div class="suggest-chips" id="suggestChips"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panel-section">
+        <div class="panel-label">Experience Level</div>
+        <div class="exp-grid">
+          <button class="exp-btn active" data-level="Fresher">Fresher</button>
+          <button class="exp-btn" data-level="Mid">Mid-level</button>
+          <button class="exp-btn" data-level="Senior">Senior</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panel-section">
+        <div class="panel-label">Career Goal (optional)</div>
+        <textarea class="goal-input" id="goalInput" placeholder="e.g. I want to get into AI or cloud engineering…"></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panel-section">
+        <div class="panel-label">Results to Show</div>
+        <div class="slider-row">
+          <span>1</span>
+          <input type="range" id="topN" min="1" max="8" value="3"/>
+          <span>8</span>
+          <div class="slider-val" id="topNVal">3</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panel-section">
+        <div class="toggle-row">
+          <span class="toggle-label">Show Job Market Insights</span>
+          <label class="toggle">
+            <input type="checkbox" id="toggleMarket" checked/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">Show Skills Gap Chart</span>
+          <label class="toggle">
+            <input type="checkbox" id="toggleChart" checked/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="find-btn" id="findBtn" disabled>Find My Match</button>
+      <button class="demo-btn" id="demoBtn">Try sample skills</button>
+    </div>
+
+    <div class="right-panel" id="rightPanel">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🧠</div>
+        <div class="empty-title">Nothing to show yet</div>
+        <div class="empty-sub">Add at least 3 skills on the left and hit "Find My Match" — results appear here.</div>
+      </div>
+
+
+
+      <div class="loading-wrap hidden" id="loadingState">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="hidden" id="historyView">
+        <div class="results-header">
+          <div class="results-title">Search History</div>
+          <div class="results-meta" id="historyMeta"></div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+      <div class="hidden" id="resultsState">
+        <div class="results-header">
+          <div class="results-title" id="resultsTitle">Top matches for your profile</div>
+          <div class="results-meta" id="resultsMeta"></div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <div class="chart-section" id="chartSection">
+          <div class="chart-title">Skills Gap — How close are you?</div>
+          <div class="bar-rows" id="barRows"></div>
+        </div>
+
+        <div class="market-section" id="marketSection">
+          <div class="market-title">Job Market Insights</div>
+          <div>
+            <div class="panel-label" style="margin-bottom:0.5rem">Trending Skills Right Now</div>
+            <div class="trending-pills" id="trendingPills"></div>
+          </div>
+          <div>
+            <div class="panel-label" style="margin-bottom:0.5rem">Learn What You're Missing</div>
+            <div class="learn-links" id="learnLinks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="skillsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">All Skills</div>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script defer src="src/app.js"></script>
+</body>
+</html>
